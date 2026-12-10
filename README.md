@@ -5,7 +5,8 @@
 ### Benötigte Pakete
 
 ```bash
-sudo dnf install texlive texlive-blindtext texlive-glossaries texlive-chngcntr texlive-babel-german texlive-makecell
+sudo dnf install texlive texlive-blindtext texlive-glossaries texlive-chngcntr texlive-babel-german
 ```
 
-> [!WARNING] Benötigt ca. 1GB Download!
+> [!WARNING]
+> Benötigt ca. 1GB Download!
