@@ -76,7 +76,7 @@ FUNCTION {init.state.consts}
   #3 'after.block :=
 }
 
-STRINGS { s t u}
+STRINGS { s t }
 
 FUNCTION {output.nonnull}
 { 's :=
@@ -222,7 +222,7 @@ FUNCTION {format.names}
               if$
               t "others" =
                 { " et~al." * }
-                { " and " * t * }
+                { " und " * t * }
               if$
             }
           if$
@@ -254,8 +254,8 @@ FUNCTION {format.editors}
     { "" }
     { editor format.names
       editor num.names$ #1 >
-        { " (Eds.)" * }
-        { " (Ed.)" * }
+        { ", editors" * }
+        { ", editor" * }
       if$
     }
   if$
@@ -349,8 +349,8 @@ FUNCTION {format.edition}
 { edition empty$
     { "" }
     { output.state mid.sentence =
-         { edition "l" change.case$ " Edition" * }
-         { edition "t" change.case$ " Edition" * }
+        { edition "l" change.case$ " edition" * }
+        { edition "t" change.case$ " edition" * }
       if$
     }
   if$
@@ -414,7 +414,7 @@ FUNCTION {format.chapter.pages}
 { chapter empty$
     'format.pages
     { type empty$
-        { "chapter" }
+        { "Kapitel:" }
         { type "l" change.case$ }
       if$
       chapter tie.or.space.connect
@@ -430,8 +430,8 @@ FUNCTION {format.in.ed.booktitle}
 { booktitle empty$
     { "" }
     { editor empty$
-        { "In: " booktitle emphasize * }
-        { "In: " format.editors * ", " * booktitle emphasize * }
+        { "" booktitle emphasize * }
+        { "" format.editors * ", " * booktitle emphasize * }
       if$
     }
   if$
@@ -448,7 +448,7 @@ FUNCTION {format.thesis.type}
 
 FUNCTION {format.tr.number}
 { type empty$
-    { "Technical Report" }
+    { "Technischer Bericht" }
     'type
   if$
   number empty$
@@ -516,8 +516,6 @@ FUNCTION {book}
   output.year.check                             % special for apalike
   new.block
   format.btitle "title" output.check
-  new.block
-  format.edition output
   crossref missing$
     { format.bvolume output
       new.block
@@ -530,6 +528,7 @@ FUNCTION {book}
       format.book.crossref output.nonnull
     }
   if$
+  format.edition output
   new.block
   note output
   fin.entry
@@ -835,50 +834,23 @@ FUNCTION {chop.word}
   if$
 }
 
-INTEGERS { et.al.char.used }
-
-FUNCTION {initialize.et.al.char.used}
-{ #0 'et.al.char.used :=
-}
-
-EXECUTE {initialize.et.al.char.used}
-
+%                       There are three apalike cases: one person (Jones),
+%                       two (Jones and de~Bruijn), and more (Jones et~al.).
+%                       This function is much like format.crossref.editors.
+%
 FUNCTION {format.lab.names}
 { 's :=
-  s num.names$ 'numnames :=
-  numnames #1 >
-    { numnames #4 >
-        { #3 'namesleft := }
-        { numnames 'namesleft := }
-      if$
-      #1 'nameptr :=
-      ""
-        { namesleft #0 > }
-        { nameptr numnames =
-            { s nameptr "{ff }{vv }{ll}{ jj}" format.name$ "others" =
-                { "{\etalchar{+}}" *
-                  #1 'et.al.char.used :=
-                }
-                { s nameptr "{v{}}{l{}}" format.name$ * }
-              if$
-            }
-            { s nameptr "{v{}}{l{}}" format.name$ * }
+  s #1 "{vv~}{ll}" format.name$
+  s num.names$ duplicate$
+  #2 >
+    { pop$ " et~al." * }
+    { #2 <
+        'skip$
+        { s #2 "{ff }{vv }{ll}{ jj}" format.name$ "others" =
+            { " et~al." * }
+            { " and " * s #2 "{vv~}{ll}" format.name$ * }
           if$
-          nameptr #1 + 'nameptr :=
-          namesleft #1 - 'namesleft :=
         }
-      while$
-      numnames #4 >
-        { "{\etalchar{+}}" *
-          #1 'et.al.char.used :=
-        }
-        'skip$
-      if$
-    }
-    { s #1 "{v{}}{l{}}" format.name$
-      duplicate$ text.length$ #2 <
-        { pop$ s #1 "{ll}" format.name$ #3 text.prefix$ }
-        'skip$
       if$
     }
   if$
@@ -888,7 +860,7 @@ FUNCTION {author.key.label}
 { author empty$
     { key empty$
         { cite$ #1 #3 substring$ }
-        { key #3 text.prefix$ }
+        'key                                    % apalike uses the whole key
       if$
     }
     { author format.lab.names }
@@ -931,8 +903,10 @@ FUNCTION {calc.label}
         'author.key.label                       % for labeling and sorting
       if$
     }
-  if$                                                  % these three lines are                                                   % for apalike, which
-  year field.or.null purify$ #-1 #2 substring$          % uses all four digits
+  if$
+  ", "                                                  % these three lines are
+  *                                                     % for apalike, which
+  year field.or.null purify$ #-1 #4 substring$          % uses all four digits
   *
   'label :=
 }

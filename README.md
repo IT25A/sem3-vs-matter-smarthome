@@ -5,7 +5,7 @@
 ### Benötigte Pakete
 
 ```bash
-sudo dnf install texlive texlive-blindtext texlive-glossaries texlive-chngcntr texlive-babel-german
+sudo dnf install texlive texlive-blindtext texlive-glossaries texlive-chngcntr texlive-babel-german texlive-wrapfig texlive-comment texlive-markdown texlive-scrhack texlive-floatbytocbasic texlive-setspaceenhanced texlive-csvsimple texlive-lscapeenhanced
 ```
 
 > [!WARNING]
