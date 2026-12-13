@@ -12,6 +12,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{float}
 \usepackage[utf8]{inputenc}
+\usepackage{fontspec}
 \usepackage[ngerman]{babel}
 \usepackage{url}
 \usepackage{graphicx} 
@@ -199,7 +200,7 @@
 \addtokomafont{disposition}{\rmfamily} 
 
 % Auskommentiert, da \printnoidxglossary und \printnoidxglossaries nicht genutzt werden
-% \makenoidxglossaries
+\makenoidxglossaries
 
 \loadglsentries{glossar.tex}
 
@@ -318,9 +319,9 @@
 %\clearpage
 
 % Akronyme extra
-%\addcontentsline{toc}{chapter}{Akronyme}
-%\printnoidxglossary[type=\acronymtype]
-%\clearpage
+\addcontentsline{toc}{chapter}{Akronyme}
+\printnoidxglossary[type=\acronymtype]
+\clearpage
 
 % Glossar
 %\addcontentsline{toc}{chapter}{Glossar}
