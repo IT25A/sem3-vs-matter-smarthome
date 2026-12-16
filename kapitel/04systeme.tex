@@ -16,10 +16,19 @@ Die folgenden Abschnitte betrachten mit Home Connect Plus von Bosch und Beispiel
 [Abb.: Cloud und Zentrale gegenübergestellt]
 
 
-\section{Bosch mit Home Connect, Home Connect Plus und Matter}\label{sec:bosch}
+\section{Bosch und Matter}\label{sec:bosch}
 
-% TEXT HIER EINFUEGEN
+Bosch bietet im Smart-Home-Bereich mehrere Produkte an, die sich leicht verwechseln lassen: Home Connect für Haushaltsgeräte, Bosch Smart Home als eigenes System für das ganze Haus und Home Connect Plus als App für Geräte vieler Hersteller.
 
+Den Ausgangspunkt bildet Home Connect, eine Plattform für vernetzte Haushaltsgeräte der BSH Hausgeräte GmbH, die unter anderem Waschmaschinen, Kühlschränke und Backöfen umfasst. Die ersten Geräte, Geschirrspüler und Backöfen, sind seit Dezember 2014 auf dem Markt erhältlich [Q2]. Die Fernsteuerung der Geräte läuft über die Cloud des Herstellers [Q3].
+
+Bosch Smart Home gibt es seit 2016. Dafür gründete Bosch die Tochtergesellschaft Robert Bosch Smart Home GmbH, erste Produkte waren ein Controller, ein Thermostat und ein Tür- und Fensterkontakt [Q4]. Der Controller ist die zentrale Steuereinheit des Systems und verbindet die Komponenten untereinander und mit dem Internet [Q5]. Anders als Home Connect richtet sich Bosch Smart Home nicht an einzelne Haushaltsgeräte, sondern an das ganze Haus, also auch an Licht, Heizung und Sicherheitstechnik. Bosch kündigte 2016 an, auch Haushaltsgeräte von Home Connect in das System einzubinden [Q6].
+
+Seit Mai 2021 ergänzte Home Connect Plus das Angebot. Die kostenlose App der Bosch-Tochter Residential IoT Services GmbH ermöglichte die Steuerung von Geräten von 35 Herstellern, darunter Philips Hue, Sonos und tado [Q7]. Sie arbeitete als Cloud-to-Cloud-Dienst [Q8], die App sprach also mit der Cloud von Home Connect Plus und diese mit den Clouds der Partner. Dadurch ließen sich Automationen über Geräte verschiedener Hersteller hinweg erstellen, etwa Licht im Flur beim Start der Kaffeemaschine. Am 30. Juni 2023 wurde der Dienst allerdings ersatzlos eingestellt [Q9]. Das Beispiel zeigt eine Schwäche cloudbasierter Systeme: Der Nutzer hängt davon ab, dass der Anbieter den Dienst weiterhin anbietet.
+
+Matter spielt bei Bosch in zwei dieser Produktbereiche eine Rolle. Neue Haushaltsgeräte von Home Connect unterstützen Matter über WLAN, bestehende Geräte werden nicht nachgerüstet. Die Home-Connect-App bleibt dabei die zentrale App und zeigt den Kopplungscode, mit dem ein Gerät in ein Matter-System eingebunden wird [Q10]. Home Connect Plus sollte laut Bosch ab 2023 ebenfalls Matter erhalten [Q11], wurde aber im selben Jahr eingestellt.
+
+Beim Bosch Smart Home gibt es zwei Wege. Erstens macht seit Juni 2024 der Smart Home Controller II bestehende Geräte als Matter-Bridge zugänglich [Q12]. Die Bridge verbindet das Bosch-System mit einem anderen Matter-Netzwerk, wobei die Bosch-Geräte weiterhin kein Matter sprechen, aber der Controller diese in Matter-Systemen sichtbar und steuerbar macht. Dies gilt jedoch nur für eine feste Liste von Geräten, etwa Heizkörperthermostate und Tür- und Fensterkontakte. In Matter-Netzen stehen nur die Funktionen zur Verfügung, die der Standard vorsieht, den vollen Funktionsumfang bieten weiterhin die Bosch-Apps [Q13]. Zweitens gibt es neue Geräte der Produktlinie \enquote{[+M]}, die Matter nativ sprechen und sich ohne Bosch-Controller direkt in ein Matter-System einfügen [Q13]. Ein Teil dieser Geräte nutzt dafür Thread [Q14]. Matter ergänzt bei Bosch damit die bestehenden Systeme, ersetzt sie aber nicht.
 
 
 \section{MagentaZuhause und Matter}\label{sec:magenta}
