@@ -12,7 +12,8 @@
 \usepackage[T1]{fontenc}
 \usepackage{float}
 \usepackage[utf8]{inputenc}
-\usepackage{fontspec}
+% Zeile auskommentiert, da es XeLaTeX/LuaLaTeX benötigt. Bricht den pdflatex-Build und wird aktuell eh nicht verwendet
+% \usepackage{fontspec}
 \usepackage[ngerman]{babel}
 \usepackage{url}
 \usepackage{graphicx} 
@@ -334,6 +335,7 @@
 % alle Kapitel schick ausgelagert
 \include{kapitel/02einleitung}
 \include{kapitel/03matter}
+\include{kapitel/04systeme}
 
 \newpage
 \bibliography{literatur}
