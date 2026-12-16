@@ -1,9 +1,9 @@
-\chapter{Matter-Standard}
+\chapter{Matter-Standard}\label{ch:matter-standard}
 
 \textbf{Hinweis:} Ein Großteil der Informationen in diesem Kapitel stammen, wenn nicht anders gekennzeichnet, aus dem im Springer Nature Verlag
 erschienen Buch von Klaus Dembowski.\footnote{\cite{dembowski_matter_2026}}
 
-\section{Historische Entwicklung des Matter-Standards}
+\section{Historische Entwicklung des Matter-Standards}\label{sec:historische-entwicklung-des-matter-standards}
 
 Die Entwicklung des Matter-Standards ist auf das \acrfull{CHIP} Projekt der \acrfull{CSA} zurückzuführen.
 Letztere, ursprünglich für die Entwicklung des ZigBee-Standards, gegründete Allianz besteht mittlerweile aus etlichen hunderten Mitgliedern,
@@ -13,3 +13,51 @@ Maßgebend für den Projektstart von \acrshort{CHIP} im Jahr 2019 waren die Grü
 Veröffentlicht wurde der Standard im Jahr Oktober 2022 in der Version 1.0, wobei erste Matter-fähige Geräte im Frühjahr 2023 erschienen sind.
 
 Heute befindet sich Matter in der Version 1.6.1, welche am 16.\ September 2026 veröffentlicht worden ist.\footnote{\cite{csa_matter_spec_1.6.1}}
+
+\section{Funktionsweise von Matter}\label{sec:funktionsweise-von-matter}
+
+Matter ist ein offener, herstellerübergreifender Standard für die Kommunikation von Geräten im \acrshort{IoT} Bereich.
+Dabei ist Matter selbst kein eigenes Übertragungsprotokoll, sondern ein Standard, der auf bestehenden Protokollen aufsetzt.
+Als Basis fungieren die Protokolle \acrfull{IP} und \acrfull{UDP}.
+Für die Übertragungsschicht werden offiziell die Protokolle Ethernet, WiFi und Thread unterstützt.
+Die Neueinrichtung von Matter-Geräten erfolgt zumeist über \acrfull{BLE} oder \acrfull{NFC}.
+
+Als favorisiert gilt das Thread-Protokoll, welches auf dem IEEE 802.15.4 Standard basiert und eine Mesh-Netzwerkstruktur ermöglicht.
+Es zeichnet sich durch einen geringen Energieverbrauch und geringe Latenzen aus, wodurch es sich besonders für batteriebetriebene Geräte eignet.
+Auf eine genauere Betrachtung von Thread oder den anderen Übertragungsprotokollen wird in dieser Arbeit jedoch bewusst nicht eingegangen.
+
+\subsection{Herstellerübergreifende Interoperabilität}\label{subsec:herstellerubergreifende-interoperabilitat}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.25]{bilder/aufbau_fabric_node}
+    \caption{Schematische Darstellung des Aufbaus eines Matter-Netzwerks am Beispiel an einer Smarten Lampe, Quelle: Eigene Darstellung}
+    \label{fig:matter-netzwerk-aufbau}
+\end{figure}
+
+Wie bereits im vorigen Abschnitt erwähnt, ist Matter ein herstellerübergreifender Standard.
+Um dies zu gewährleisten, müssen alle Matter-Geräte in einem sogenannten \textit{Fabric} zusammenarbeiten (über die genaue Bedeutung eines \textit{Fabric} wird in Abschnitt \ref{subsec:sicherheit-und-zertifizierung} noch genauer eingegangen).
+In Abbildung \ref{fig:matter-netzwerk-aufbau} ist der Aufbau eines Matter-Netzwerks am Beispiel einer Smarten Lampe schematisch dargestellt.
+Die Lampe, als Node bezeichnet, definiert ihre Funktionalitäten über sogenannte \textit{Cluster}, welche in der Abbildung als grüne Kästchen dargestellt sind.
+Jedes Cluster (Funktionalität) kann dabei Attribute nach außen bereitstellen, oder Befehle von außen empfangen.
+Somit stellt jedes Matter-Gerät mittels der Cluster eine Abstraktionsschicht bereit, die es ermöglicht, dass Geräte verschiedener Hersteller miteinander kommunizieren können.
+
+\subsection{Sicherheit und Zertifizierung}\label{subsec:sicherheit-und-zertifizierung}
+
+Zwar ist Matter ein offener Standard, dennoch müssen Hersteller, die Matter-fähige Geräte entwickeln und vertreiben möchten, eine Zertifizierung durchlaufen.
+Dies hängt vor allem mit der zweistufigen Sicherheitsarchitektur von Matter zusammen.
+Die Zertifizierung erfolgt durch die \acrshort{CSA}, welche die Einhaltung der Sicherheitsrichtlinien überprüft und zertifizierte Geräte mit einem \acrfull{DAC} ausstattet.
+
+Alle Geräte in einem Matter-Netzwerk kommunizieren über verschlüsselte Verbindungen, wobei alle Geräte in einem \textit{Fabric} sich gegenseitig vertrauen, respektive einen gegenseitigen Schlüsselaustausch durchlaufen haben.
+Man spricht dann innerhalb des fertig eingerichteten Matter-Netzwerks von einer \acrfull{CASE}-Sitzung.
+
+Um jedoch ein Gerät in einem Matter-Netzwerk aufzunehmen, findet zunächst ein Commissioning-, auch Pairing-Prozess genannt, statt.
+
+\subsection{Commissioning-Prozess}\label{subsec:commissioning-prozess}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.3]{bilder/commissioning}
+    \caption{Schematische Darstellung des Commissioning-Prozesses, Quelle: Eigene Darstellung}
+    \label{fig:commissioning-prozess}
+\end{figure}
