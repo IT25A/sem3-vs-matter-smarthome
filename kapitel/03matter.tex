@@ -6,8 +6,8 @@ erschienen Buch von Klaus Dembowski.\footnote{\cite{dembowski_matter_2026}}
 \section{Historische Entwicklung des Matter-Standards}\label{sec:historische-entwicklung-des-matter-standards}
 
 Die Entwicklung des Matter-Standards ist auf das \acrfull{CHIP} Projekt der \acrfull{CSA} zurückzuführen.
-Letztere, ursprünglich für die Entwicklung des ZigBee-Standards, gegründete Allianz besteht mittlerweile aus etlichen hunderten Mitgliedern,
-laut offiziellen Angaben über 1000 globalen Firmen aus den unterschiedlichsten Bereichen der \acrfull{IoT}.\footnote{\cite{csa_about_us}}
+Die Zigbee Alliance, ursprünglich für die Entwicklung des Zigbee-Standards gegründet, benannte sich 2021 in \acrfull{CSA} um; aus \acrshort{CHIP} wurde im selben Zug Matter.
+Laut eigenen Angaben gehören der \acrshort{CSA} mittlerweile über 1000 Firmen aus unterschiedlichsten Bereichen des \acrfull{IoT} an.\footnote{\cite{csa_about_us}}
 
 Maßgebend für den Projektstart von \acrshort{CHIP} im Jahr 2019 waren die Gründungsmitglieder Apple, Amazon, Google und Samsung.
 Veröffentlicht wurde der Standard im Jahr Oktober 2022 in der Version 1.0, wobei erste Matter-fähige Geräte im Frühjahr 2023 erschienen sind.
@@ -16,15 +16,15 @@ Heute befindet sich Matter in der Version 1.6.1, welche am 16.\ September 2026 v
 
 \section{Funktionsweise von Matter}\label{sec:funktionsweise-von-matter}
 
-Matter ist ein offener, herstellerübergreifender Standard für die Kommunikation von Geräten im \acrshort{IoT} Bereich.
-Dabei ist Matter selbst kein eigenes Übertragungsprotokoll, sondern ein Standard, der auf bestehenden Protokollen aufsetzt.
-Als Basis fungieren die Protokolle \acrfull{IP} und \acrfull{UDP}.
-Für die Übertragungsschicht werden offiziell die Protokolle Ethernet, WiFi und Thread unterstützt.
-Die Neueinrichtung von Matter-Geräten erfolgt zumeist über \acrfull{BLE} oder \acrfull{NFC}.
+Matter ist ein offener, herstellerübergreifender Standard für die Kommunikation von Geräten im \acrshort{IoT}-Bereich.
+Er ist ein Protokoll der Anwendungsschicht, das auf bestehenden Protokollen aufsetzt.
+Zur Adressierung dient das \acrfull{IP} in der Version 6 (IPv6), für den Transport vorwiegend \acrfull{UDP}; neuere Versionen sehen zusätzlich TCP vor.
+Als darunterliegende Netzwerktechnologien werden für den Betrieb Ethernet, Wi-Fi und Thread unterstützt.
+Die Neueinrichtung von Matter-Geräten erfolgt häufig über \acrfull{BLE} während die Einrichtungsinformationen  beispielsweise per QR-Code oder \acrfull{NFC} übermittelt werden.
 
-Als favorisiert gilt das Thread-Protokoll, welches auf dem IEEE 802.15.4 Standard basiert und eine Mesh-Netzwerkstruktur ermöglicht.
-Es zeichnet sich durch einen geringen Energieverbrauch und geringe Latenzen aus, wodurch es sich besonders für batteriebetriebene Geräte eignet.
-Auf eine genauere Betrachtung von Thread oder den anderen Übertragungsprotokollen wird in dieser Arbeit jedoch bewusst nicht eingegangen.
+Thread basiert auf dem Standard IEEE 802.15.4 und ermöglicht eine Mesh-Netzwerkstruktur.
+Durch seinen geringen Energieverbrauch eignet es sich besonders für batteriebetriebene Geräte.
+Auf eine genauere Betrachtung von Thread und den anderen Netzwerktechnologien wird in dieser Arbeit bewusst verzichtet.
 
 \subsection{Herstellerübergreifende Interoperabilität}\label{subsec:herstellerubergreifende-interoperabilitat}
 
@@ -35,23 +35,25 @@ Auf eine genauere Betrachtung von Thread oder den anderen Übertragungsprotokoll
     \label{fig:matter-netzwerk-aufbau}
 \end{figure}
 
-Wie bereits im vorigen Abschnitt erwähnt, ist Matter ein herstellerübergreifender Standard.
-Um dies zu gewährleisten, müssen alle Matter-Geräte in einem sogenannten \textit{Fabric} zusammenarbeiten (über die genaue Bedeutung eines \textit{Fabric} wird in Abschnitt \ref{subsec:sicherheit-und-zertifizierung} noch genauer eingegangen).
-In Abbildung \ref{fig:matter-netzwerk-aufbau} ist der Aufbau eines Matter-Netzwerks am Beispiel einer Smarten Lampe schematisch dargestellt.
-Die Lampe, als Node bezeichnet, definiert ihre Funktionalitäten über sogenannte \textit{Cluster}, welche in der Abbildung als grüne Kästchen dargestellt sind.
-Jedes Cluster (Funktionalität) kann dabei Attribute nach außen bereitstellen, oder Befehle von außen empfangen.
-Somit stellt jedes Matter-Gerät mittels der Cluster eine Abstraktionsschicht bereit, die es ermöglicht, dass Geräte verschiedener Hersteller miteinander kommunizieren können.
+Damit Geräte verschiedener Hersteller zusammenarbeiten können, verwendet Matter ein einheitliches Datenmodell.
+Geräte, die direkt miteinander kommunizieren, gehören dabei demselben \textit{Fabric} an, einer gemeinsamen Vertrauensdomäne (siehe Abschnitt~\ref{subsec:sicherheit-und-zertifizierung}).
+Ein Gerät kann auch mehreren Fabrics angehören (siehe Abschnitt~\ref{sec:multi-admin}).
+Abbildung~\ref{fig:matter-netzwerk-aufbau} zeigt den Aufbau am Beispiel einer smarten Lampe.
+Die Lampe, als \textit{Node} bezeichnet, beschreibt ihre Funktionen über sogenannte \textit{Cluster}, die in der Abbildung als grüne Kästchen dargestellt und einem \textit{Endpoint} zugeordnet sind.
+Ein Cluster kann Attribute bereitstellen und Befehle empfangen.
+Diese einheitliche Abstraktion ermöglicht die Kommunikation zwischen Geräten verschiedener Hersteller.
 
 \subsection{Sicherheit und Zertifizierung}\label{subsec:sicherheit-und-zertifizierung}
 
-Zwar ist Matter ein offener Standard, dennoch müssen Hersteller, die Matter-fähige Geräte entwickeln und vertreiben möchten, eine Zertifizierung durchlaufen.
-Dies hängt vor allem mit der zweistufigen Sicherheitsarchitektur von Matter zusammen.
-Die Zertifizierung erfolgt durch die \acrshort{CSA}, welche die Einhaltung der Sicherheitsrichtlinien überprüft und zertifizierte Geräte mit einem \acrfull{DAC} ausstattet.
+Zwar ist Matter ein offener Standard, dennoch müssen Hersteller, die ihre Produkte als Matter-Geräte vertreiben möchten, eine Zertifizierung durch die \acrshort{CSA} durchlaufen.
+Diese wird durch eine \textit{Certification Declaration} nachgewiesen.
+Zusätzlich erhält jedes Gerät ein eindeutiges \acrfull{DAC}, das nicht von der \acrshort{CSA} selbst, sondern von einer dem Hersteller zugeordneten Zertifizierungsstelle ausgestellt wird.
 
-Alle Geräte in einem Matter-Netzwerk kommunizieren über verschlüsselte Verbindungen, wobei alle Geräte in einem \textit{Fabric} sich gegenseitig vertrauen, respektive einen gegenseitigen Schlüsselaustausch durchlaufen haben.
-Man spricht dann innerhalb des fertig eingerichteten Matter-Netzwerks von einer \acrfull{CASE}-Sitzung.
+Die Kommunikation im Betrieb ist verschlüsselt.
+Alle Nodes eines Fabrics vertrauen derselben Root-\acrfull{CA} und erhalten von dieser Vertrauenskette abgeleitete Betriebszertifikate.
+Für die direkte Kommunikation bauen jeweils zwei Nodes mittels \acrfull{CASE} eine sichere Sitzung auf.
 
-Um jedoch ein Gerät in einem Matter-Netzwerk aufzunehmen, findet zunächst ein Commissioning-, auch Pairing-Prozess genannt, statt.
+Bevor ein Gerät in ein Fabric aufgenommen ist, durchläuft es den Commissioning-, auch Pairing-Prozess genannt.
 
 \subsection{Commissioning-Prozess}\label{subsec:commissioning-prozess}
 
@@ -61,3 +63,53 @@ Um jedoch ein Gerät in einem Matter-Netzwerk aufzunehmen, findet zunächst ein 
     \caption{Schematische Darstellung des Commissioning-Prozesses, Quelle: Eigene Darstellung}
     \label{fig:commissioning-prozess}
 \end{figure}
+
+Als Commissioning wird der Vorgang bezeichnet, bei dem ein neues Gerät von einem \textit{Commissioner}, beispielsweise einem Smartphone oder Hub, in dessen Fabric aufgenommen wird.
+Abbildung~\ref{fig:commissioning-prozess} zeigt den Ablauf in fünf vereinfachten Schritten.
+
+\paragraph{1. Erkennung und Onboarding}
+
+Das neue Gerät signalisiert seine Bereitschaft zur Einrichtung, häufig über \acrshort{BLE}.
+Der Commissioner liest die Einrichtungsinformationen aus einem QR-Code, einem numerischen Code oder per \acrshort{NFC} ein.
+Darin enthalten sind unter anderem der Passcode und ein sogenannter \textit{Discriminator}, mit dem sich das richtige Gerät identifizieren lässt.
+
+\paragraph{2. Aufbau eines sicheren Kanals}
+
+Mittels \acrfull{PASE} wird aus dem Passcode ein gemeinsamer Sitzungsschlüssel abgeleitet, ohne dass der Passcode selbst übertragen wird.
+Alle folgenden Nachrichten der Einrichtung sind dadurch verschlüsselt.
+
+\paragraph{3. Device Attestation}
+
+Der Commissioner prüft, ob es sich um ein echtes und zertifiziertes Gerät handelt.
+Dazu übermittelt das Gerät sein \acrshort{DAC}, das zugehörige Zwischenzertifikat (\acrfull{PAI}) sowie die \textit{Certification Declaration}.
+Die Zertifikatskette muss auf eine vertrauenswürdige \acrfull{PAA} zurückführbar sein.
+Zusätzlich signiert das Gerät eine Antwort auf eine Zufallszahl des Commissioners und belegt so, dass es den privaten Schlüssel zum \acrshort{DAC} besitzt.
+
+\paragraph{4. Aufnahme in das Fabric}
+
+Das Gerät erzeugt ein Schlüsselpaar und stellt eine Zertifikatsanforderung.
+Anschließend installiert der Commissioner das Root-Zertifikat des Fabrics und ein \acrfull{NOC}, welches das Gerät innerhalb des Fabrics identifiziert.
+Außerdem wird eine \acrfull{ACL} angelegt, die regelt, wer auf das Gerät zugreifen darf.
+WLAN- und Thread-Geräte erhalten zudem die Zugangsdaten des Netzwerks.
+
+\paragraph{5. Übergang in den Betrieb}
+
+Der Commissioner sucht das Gerät nun im \acrshort{IP}-Netzwerk, baut eine \acrshort{CASE}-Sitzung auf, in der sich beide Seiten mit ihren \acrshort{NOC} authentifizieren, und sendet den Befehl \textit{CommissioningComplete}.
+Wird dieser nicht rechtzeitig empfangen, verwirft das Gerät die neue Konfiguration nach Ablauf eines \textit{Fail-Safe-Timers}.
+
+\section{Multi-Admin-Prinzip}\label{sec:multi-admin}
+
+Ein Matter-Gerät kann mehreren Fabrics gleichzeitig angehören und somit beispielsweise parallel über die Plattformen verschiedener Hersteller gesteuert werden.
+Dies wird als \textit{Multi-Admin} bezeichnet.
+Für jedes Fabric speichert das Gerät ein eigenes \acrshort{NOC}, ein eigenes Root-Zertifikat und eigene Zugriffsregeln.
+Laut Spezifikation muss ein Node mindestens fünf Fabrics unterstützen.\footnote{\cite{csa_matter_spec_1.6.1}}
+
+Um ein bereits eingerichtetes Gerät einem weiteren Fabric hinzuzufügen, öffnet ein vorhandener Administrator ein zeitlich begrenztes Einrichtungsfenster (\textit{Commissioning Window}).
+Bei der \acrfull{ECM} wird dafür ein neuer, temporärer Code erzeugt, den die Nutzerin oder der Nutzer in die zweite
+Anwendung eingibt.
+Danach durchläuft das Gerät erneut den Commissioning-Prozess, wobei es bereits über das \acrshort{IP}-Netzwerk erreichbar ist.
+Die bestehende Zuordnung bleibt erhalten.
+
+Mit Matter~1.6 wurde zudem \textit{Joint Fabric} zertifizierbar.
+Dabei verwalten mehrere Ökosysteme ein gemeinsames Fabric, sodass Geräte nicht mehr einzeln in jedes Ökosystem aufgenommen werden müssen.
+Ob eine konkrete Plattform dies unterstützt, ist gesondert zu prüfen.
