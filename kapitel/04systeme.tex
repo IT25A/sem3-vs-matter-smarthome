@@ -1,17 +1,17 @@
 \chapter{Smart-Home-Systeme in der Praxis}\label{ch:systeme}
 
-Im vorherigen Kapitel wurde beschrieben, wie Matter funktioniert und welche Ziele der Standard verfolgt. Dieses Kapitel betrachtet nun, wie Matter im Alltag eingesetzt wird. Dazu wird unter anderem gefragt, was aktuelle Smart-Home-Systeme leisten, wo ihre Grenzen liegen und was sich durch den Matter-Standard ändert.
+Im vorherigen Kapitel wurde beschrieben, wie Matter funktioniert und welche Ziele der Standard verfolgt. Dieses Kapitel betrachtet nun, wie Matter im Alltag eingesetzt wird. Dazu werden zunächst zwei Bauarten von Smart-Home-Systemen unterschieden, anschließend die Systeme von Bosch und der Telekom sowie Home Assistant betrachtet und in einem kleinen Praxisversuch eine Matter-Steckdose eingebunden.
 
 
 \section{Cloud und Zentrale als zwei Bauarten}\label{sec:bauarten}
 
-Bevor einzelne Systeme betrachten werden, lohnt sich ein Blick darauf, wie Smart-Home-Lösungen grundsätzlich aufgebaut sind. Für diese Arbeit werden zwei Bauarten unterschieden.
+Bevor einzelne Systeme betrachtet werden, lohnt sich ein Blick darauf, wie Smart-Home-Lösungen grundsätzlich aufgebaut sind. Für diese Arbeit werden zwei Bauarten unterschieden.
 
 Bei cloudbasierten Systemen läuft jeder Befehl über die Server des Herstellers. Schaltet ein Nutzer in der App eine Lampe ein, geht die Anfrage zunächst ins Internet zur Cloud des Herstellers und erst von dort aus erreicht sie das Gerät im Haus. Auch der aktuelle Zustand der Lampe, also ob diese an ist und wie hell sie leuchtet, wird beim Hersteller gespeichert. Bei der zweiten Bauart, der lokalen Zentrale, übernimmt ein Gerät im Heimnetz diese Aufgabe. Diese Zentrale, auch Gateway genannt, kennt alle angeschlossenen Geräte und deren Status. Befehle werden direkt an die Geräte im Haus weitergeleitet, ohne dass eine Verbindung ins Internet nötig ist. Die Cloud des Herstellers wird dann meist nur noch für den Fernzugriff von unterwegs gebraucht.
 
 Aus Sicht verteilter Systeme unterscheiden sich beide Bauarten vor allem darin, wo der Zustand der Geräte gespeichert wird und was passiert, wenn ein Teil des Systems ausfällt. Bei Cloud-Systemen hängt die Funktionalität sowohl vom Server des Herstellers als auch vom eigenen Internetanschluss ab. Bei einer lokalen Zentrale dagegen arbeiten angelegte Routinen in der Regel auch bei einem Internetausfall weiter, nur die Steuerung von unterwegs fällt weg. [Q1]
 
-Die folgenden Abschnitte betrachten mit Home Connect Plus von Bosch und Beispiel für die erste und mit MagentaZuhause der Telekom ein Beispiel für die zweite Bauart. Home Assistant steht schließlich für einen dritten, offenen Ansatz, bei dem der Nutzer die Zentrale selbst betreibt.
+Die folgenden Abschnitte betrachten mit Home Connect und dem mittlerweile eingestellten Home Connect Plus von Bosch Beispiele für die erste und mit MagentaZuhause der Telekom ein Beispiel für die zweite Bauart. Auch das Bosch Smart Home mit seinem Controller gehört zur zweiten Bauart. Home Assistant steht schließlich für einen dritten, offenen Ansatz, bei dem der Nutzer die Zentrale selbst betreibt.
 
 [Abb.: Cloud und Zentrale gegenübergestellt]
 
