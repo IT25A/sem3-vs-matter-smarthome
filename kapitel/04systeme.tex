@@ -33,8 +33,11 @@ Beim Bosch Smart Home gibt es zwei Wege. Erstens macht seit Juni 2024 der Smart 
 
 \section{MagentaZuhause und Matter}\label{sec:magenta}
 
-% TEXT HIER EINFUEGEN
+Die Telekom bietet mit MagentaZuhause einen anderen Ansatz als die Cloud-Angebote von Bosch. Die gleichnamige App steuert Geräte verschiedener Hersteller sowie Routinen und Automationen und bietet zusätzlich die Möglichkeit, Netzwerkfunktionen, etwa das Gäste-WLAN, zu konfigurieren. Sie gilt als Nachfolgerin der früheren Magenta-SmartHome-App [Q15]. Laut Telekom braucht man für die Nutzung von MagentaZuhause einen Telekom Login, eine Internetverbindung und, je nach Gerät, eine sogenannte Zentrale [Q15].
 
+Die Zentrale ist das Gerät im Heimnetz, das die Verwaltung der Smart-Home-Geräte übernimmt und Befehle an sie weitergibt (siehe Abschnitt \ref{sec:bauarten}). Sie wird für Geräte benötigt, die über die Funkstandards Zigbee, Homematic IP oder Schellenberg angebunden sind. Geräte, die direkt über WLAN oder LAN angeschlossen werden, kommen also ohne Zentrale aus [Q16]. Als Zentrale dienen sowohl bestimmte Telekom-Router, etwa der Speedport Smart 3 oder 4, als auch das eigenständige Gerät Home Base 2.0 [Q15]. Eine FRITZ!Box von AVM lässt sich mit der MagentaZuhause-App nur für Netzwerkfunktionen nutzen und ersetzt keine Zentrale [Q15]. Bei einer Zentrale im eigenen Haus wäre zu erwarten, dass Routinen auch ohne Internet weiterlaufen, ob das bei MagentaZuhause tatsächlich so ist, geht aus öffentlich zugänglichen Quellen nicht hervor und konnte in dieser Arbeit nicht überprüft werden.
+
+2024 hat die Telekom die Matter-Unterstützung zertifizieren lassen. Die Connectivity Standards Alliance (CSA), die den Matter-Standard betreut, listet die \enquote{MagentaZuhause App Gateway Software} als zertifiziert [Q17]. Damit ist die Software der Zentrale gemeint, in die die Telekom das Matter-Entwicklungspaket (SDK) eingebaut hat. Sie läuft auf den Speedport-Routern Smart 3, Smart 4, Smart 4 Plus, Pro (Plus) sowie auf der Home Base 2.0 [Q17]. Die Telekom hat somit Matter in die Zentrale umgesetzt und nicht in den einzelnen Geräten, sodass sich Matter-Geräte über die Zentrale in der App einbinden lassen. Welche Matter-Gerätetypen sich damit einbinden lassen, geht aus den öffentlich zugänglichen Quellen nicht hervor.
 
 
 \section{Vergleich von Home Connect Plus und MagentaZuhause}\label{sec:vergleich}
