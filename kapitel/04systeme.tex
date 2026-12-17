@@ -72,8 +72,9 @@ Im folgenden Vergleich wird das inzwischen eingestellte Home Connect Plus, das a
 
 \section{Home Assistant}\label{sec:homeassistant}
 
-% TEXT HIER EINFUEGEN
+Home Assistant verfolgt einen anderen Ansatz als die bisher betrachteten kommerziellen Angebote, denn hier betreibt der Nutzer die Zentrale vollständig selbst. Home Assistant ist eine freie Open-Source-Software für die Hausautomatisierung, die auf einem eigenen Gerät im Heimnetz installiert wird, etwa einem Raspberry Pi oder einem handelsüblichen Computer [Q18]. Im Praxisversuch (siehe Abschnitt~\ref{sec:praxis}) wurde Home Assistant als virtuelle Maschine auf einem eigenen Server im Heimnetz betrieben. Zum Betrieb ist keine Cloud eines Herstellers nötig, denn die Software läuft lokal im Heimnetz. Über Integrationen lassen sich viele Hersteller und Protokolle einbinden, darunter Zigbee, Z-Wave und Matter, aber auch Cloud-Dienste. Geräte und Automationen lassen sich über eine zentrale Weboberfläche oder eine App steuern, ähnlich wie bei MagentaZuhause und dem früheren Home Connect Plus, nur dass der Nutzer selbst entscheidet, welche Geräte er einbindet, und die Software nicht von einem einzelnen Hersteller abhängt [Q18].
 
+Für Matter bringt Home Assistant einen eigenen Matter-Server mit, der lokal als Matter-Controller arbeitet (siehe Kapitel~\ref{ch:matter-standard}) [Q19]. Matter-Geräte lassen sich damit lokal steuern. Auch Geräte von Bosch Home Connect lassen sich in Home Assistant einbinden. Sie werden dabei aber nicht lokal gesteuert, sondern über die Cloud von Bosch, und dafür ist zusätzlich ein Entwicklerkonto bei Home Connect nötig [Q20]. Der Nutzer wird durch Home Assistant also nicht vollständig unabhängig, sondern nur dort, wo Geräte lokal eingebunden werden können. Der Preis für diese Offenheit der Aufwand: Einrichtung und Wartung der Zentrale liegen beim Nutzer und das Heimnetz muss die technischen Anforderungen von Matter erfüllen, wie der folgende Praxisversuch zeigt.
 
 
 \section{Praxisversuch mit einer Matter-Steckdose in Home Assistant}\label{sec:praxis}
