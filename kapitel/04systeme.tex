@@ -79,4 +79,18 @@ Für Matter bringt Home Assistant einen eigenen Matter-Server mit, der lokal als
 
 \section{Praxisversuch mit einer Matter-Steckdose in Home Assistant}\label{sec:praxis}
 
+% Vorzeitige Zusammenfassung der Ergebnisse, die im Fazit aufgegriffen werden könnten:
+% - Eine Matter-Steckdose (Shelly Plug S MTR Gen3, WLAN 2,4 GHz) wurde in eine
+%   bestehende Home-Assistant-Installation (VM im Heimnetz, UniFi-Netzwerk) per
+%   iPhone App in Home Assistant eingebunden.
+% - Hürde war das Netzwerk, nicht das Gerät: Matter braucht IPv6, Multicast/mDNS
+%   und Controller und Geräte im selben VLAN. Im Heimnetz war IPv6 vorher
+%   deaktiviert. Nach der Aktivierung (statisches lokales Präfix) lief die
+%   Einbindung zügig. Kein IPv6-Anschluss des Internetanbieters nötig.
+% - Steuerung lokal, Reaktion subjektiv nahezu sofort (Beobachtung, keine Messung).
+% - Grenzen: nur ein Gerät, ein Netzwerk, ohne Thread, ohne Nutzung in mehreren
+%   Systemen gleichzeitig.
+% - Aussage für das Fazit: Bei Matter kann der Hauptaufwand in den
+%   Netzwerkvoraussetzungen liegen und weniger in der Geräteeinrichtung.
+
 % TEXT HIER EINFUEGEN
