@@ -42,8 +42,32 @@ Die Zentrale ist das Gerät im Heimnetz, das die Verwaltung der Smart-Home-Gerä
 
 \section{Vergleich von Home Connect Plus und MagentaZuhause}\label{sec:vergleich}
 
-% TEXT HIER EINFUEGEN
+Im folgenden Vergleich wird das inzwischen eingestellte Home Connect Plus, das als Beispiel für die Cloud-Bauart dient, MagentaZuhause gegenübergestellt, das als Beispiel für die Bauart der lokalen Zentrale dient (siehe Abschnitt~\ref{sec:bauarten}). Weil es um die unterschiedlichen Bauarten geht, bleibt der Vergleich aussagekräftig, auch wenn Home Connect Plus eingestellt wurde. Beide Systeme führen die Geräte verschiedener Hersteller über eine App zusammen, erreichen das aber auf unterschiedliche Weise (Tabelle~\ref{tab:vergleich}). Home Connect Plus verband die Clouds der Hersteller miteinander, MagentaZuhause setzt dagegen für Funkgeräte auf eine Zentrale im Router oder in der Home Base. In Richtung Matter ist es bei der Telekom als Ergänzung in der Software der Zentrale hinzugekommen, bei Bosch Home Connect Plus war Matter zwar angekündigt, wurde aber wegen der Einstellung des Dienstes nicht mehr umgesetzt (siehe Abschnitt~\ref{sec:bosch}). Bei beiden Smart-Home-Systemen bleibt der Nutzer jedoch von den Anbietern abhängig, denn Konto, App und Plattform laufen beim Hersteller. Wie das Beispiel Home Connect Plus zeigt, kann ein Anbieter sogar einen Dienst komplett einstellen. Ob Matter diese Abhängigkeit verringert, hängt davon ab, wer die Zentrale betreibt, die Matter-Geräte verwaltet. Bei beiden Systemen liegt sie beim Anbieter. Home Assistant verfolgt einen anderen Ansatz und wird im nächsten Abschnitt behandelt.
 
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabularx}{\textwidth}{>{\bfseries\RaggedRight\arraybackslash}p{2.8cm} Y Y}
+        \hline
+        \textbf{Kriterium} & \textbf{Home Connect Plus} & \textbf{MagentaZuhause} \\
+        \hline
+        Anbieter & Bosch (Residential IoT Services) & Deutsche Telekom \\
+        \hline
+        Status & eingestellt am 30.06.2023 & aktiv (Stand Dezember 2026) \\
+        \hline
+        Architektur & Cloud-to-Cloud über die Clouds der Hersteller & Zentrale (Router oder Home Base) plus App \\
+        \hline
+        Voraussetzung & Internetverbindung & Telekom Login, Internetverbindung, je nach Gerät eine Zentrale \\
+        \hline
+        Anbindung der Geräte & über die Clouds der Hersteller & Über die Zentrale: Zigbee, Homematic IP, Schellenberg. Direkt: WLAN, LAN \\
+        \hline
+        Matter & angekündigt, wegen der Einstellung nicht mehr umgesetzt & Matter-SDK in der Software der \mbox{Zentrale} (2024) \\
+        \hline
+    \end{tabularx}
+    \caption{Vergleich von Home Connect Plus und MagentaZuhause, Quelle: Eigene Darstellung nach Herstellerangaben (siehe Abschnitte~\ref{sec:bosch} und~\ref{sec:magenta})}
+    \label{tab:vergleich}
+\end{table}
 
 
 \section{Home Assistant}\label{sec:homeassistant}
