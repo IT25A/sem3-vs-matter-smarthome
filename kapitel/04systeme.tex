@@ -79,21 +79,14 @@ Für Matter bringt Home Assistant einen eigenen Matter-Server mit, der lokal als
 
 \section{Praxisversuch mit einer Matter-Steckdose in Home Assistant}\label{sec:praxis}
 
-% Vorzeitige Zusammenfassung der Ergebnisse, die im Fazit aufgegriffen werden könnten:
-% - Eine Matter-Steckdose (Shelly Plug S MTR Gen3, WLAN 2,4 GHz) wurde in eine
-%   bestehende Home-Assistant-Installation (VM im Heimnetz, UniFi-Netzwerk) per
-%   iPhone App in Home Assistant eingebunden.
-% - Hürde war das Netzwerk, nicht das Gerät: Matter braucht IPv6, Multicast/mDNS
-%   und Controller und Geräte im selben VLAN. Im Heimnetz war IPv6 vorher
-%   deaktiviert. Nach der Aktivierung (statisches lokales Präfix) lief die
-%   Einbindung zügig. Kein IPv6-Anschluss des Internetanbieters nötig.
-% - Steuerung lokal, Reaktion subjektiv nahezu sofort (Beobachtung, keine Messung).
-% - Grenzen: nur ein Gerät, ein Netzwerk, ohne Thread, ohne Nutzung in mehreren
-%   Systemen gleichzeitig.
-% - Test ohne Internet: Dem IoT-VLAN wurde per Firewall-Regel der Internetzugriff
-%   gesperrt, die Steckdose blieb über Home Assistant steuerbar (lokale
-%   Steuerung bestätigt, Gegenbeispiel zum Cloud-Muster aus 3.1).
-% - Aussage für das Fazit: Bei Matter kann der Hauptaufwand in den
-%   Netzwerkvoraussetzungen liegen und weniger in der Geräteeinrichtung.
+Um die Anforderungen von Matter praktisch im Heimnetz zu testen, wurde ein Matter-Gerät in eine bestehende Home-Assistant-Installation eingebunden. Die Frage war, ob sich ein Matter-Gerät lokal nutzen lässt, auch wenn das Heimnetz keinen Internetzugang hat, und was es vom Heimnetz verlangt.
 
-% TEXT HIER EINFUEGEN
+Als Gerät wurde die smarte Steckdose Shelly Plug S MTR Gen3 verwendet, die Matter per 2,4-GHz-WLAN unterstützt. Die Shelly-Cloud kann laut Hersteller optional genutzt werden [Q21], für die Einrichtung war sie nicht nötig, es musste keine Anmeldung bei der Shelly-Cloud erfolgen. Home Assistant wurde als virtuelle Maschine im selben VLAN wie die Smart-Home-Geräte betrieben, also im selben logischen Teilnetz des lokalen Netzwerks. Das Heimnetz wird mit UniFi-Komponenten betrieben. Eingerichtet wurde die Steckdose über die Home-Assistant-App auf einem iPhone, indem der QR-Code auf der Verpackung des Geräts gescannt wurde (siehe Commissioning-Prozess in Abschnitt~\ref{subsec:commissioning-prozess}).
+
+Die größte Hürde lag nicht beim Gerät selbst, sondern im Netzwerk. Matter benötigt zwingend IPv6, im Heimnetz war IPv6 jedoch überall deaktiviert. Außerdem müssen laut Home-Assistant-Dokumentation Multicast-Nachrichten, mit denen sich Geräte im lokalen Netz gegenseitig finden (mDNS), zugelassen sein, und Controller und Geräte sollten im selben VLAN liegen. Ein IPv6-Internetanschluss ist dafür nicht nötig [Q19], deshalb wurde IPv6 lediglich lokal im UniFi-Heimnetz über statische, lokale Adresspräfixe aktiviert und die IPv6-Konfiguration in Home Assistant auf \enquote{Automatisch} gestellt. Danach ließ sich die smarte Steckdose zügig einbinden und über das Home-Assistant-Dashboard schalten. Die Reaktion erfolgte nach subjektivem Eindruck nahezu sofort, was für eine lokale Steuerung spricht, auch wenn es sich nur um eine Beobachtung und keine Messung handelt.
+
+Um die lokale Steuerung zu prüfen, wurde über eine Firewall-Regel am Router der Internetzugriff der Smart-Home-Geräte gesperrt. Ein Ein- und Ausschalten der Steckdose über Home Assistant funktionierte weiterhin ohne Probleme, das unterscheidet sich von cloudbasierten Systemen (siehe Abschnitt~\ref{sec:bauarten}), bei denen die Steuerung vom Internetzugang abhängt. Ob sich das Gerät auch ohne Internet einrichten lässt, wurde nicht getestet.
+
+[Abb.: Screenshot der Geräteseite in Home Assistant]
+
+Der Versuch hat jedoch auch Grenzen: Es wurde nur ein Gerät in einem einzigen Netzwerk getestet, ohne das Funkprotokoll Thread und ohne Multi-Admin-Betrieb (siehe Abschnitt~\ref{sec:multi-admin}). Auch der Test ohne Internet beschränkte sich auf das Ein- und Ausschalten nach der Einrichtung. Er zeigt aber, dass bei Matter der Hauptaufwand in den Netzwerkvoraussetzungen liegen kann und weniger in der Einrichtung des Geräts selbst, und dass sich ein Matter-Gerät in dieser Konfiguration nach der Einrichtung auch ohne Internetzugang lokal steuern lässt.
