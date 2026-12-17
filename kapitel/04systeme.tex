@@ -91,8 +91,13 @@ Als Gerät wurde die smarte Steckdose Shelly Plug S MTR Gen3 verwendet, die Matt
 
 Die größte Hürde lag nicht beim Gerät selbst, sondern im Netzwerk. Matter benötigt zwingend IPv6, im Heimnetz war IPv6 jedoch überall deaktiviert. Außerdem müssen laut Home-Assistant-Dokumentation Multicast-Nachrichten, mit denen sich Geräte im lokalen Netz gegenseitig finden (\acrshort{mDNS}), zugelassen sein, und Controller und Geräte sollten im selben \acrshort{VLAN} liegen. Ein IPv6-Internetanschluss ist dafür nicht nötig,\footnote{\cite{ha_matter}} deshalb wurde IPv6 lediglich lokal im UniFi-Heimnetz über statische, lokale Adresspräfixe aktiviert und die IPv6-Konfiguration in Home Assistant auf \enquote{Automatisch} gestellt. Danach ließ sich die smarte Steckdose zügig einbinden und über das Home-Assistant-Dashboard schalten. Die Reaktion erfolgte nach subjektivem Eindruck nahezu sofort, was für eine lokale Steuerung spricht, auch wenn es sich nur um eine Beobachtung und keine Messung handelt.
 
-Um die lokale Steuerung zu prüfen, wurde über eine Firewall-Regel am Router der Internetzugriff der Smart-Home-Geräte gesperrt. Ein Ein- und Ausschalten der Steckdose über Home Assistant funktionierte weiterhin ohne Probleme, das unterscheidet sich von cloudbasierten Systemen (siehe Abschnitt~\ref{sec:bauarten}), bei denen die Steuerung vom Internetzugang abhängt. Ob sich das Gerät auch ohne Internet einrichten lässt, wurde nicht getestet.
+Um die lokale Steuerung zu prüfen, wurde über eine Firewall-Regel am Router der Internetzugriff der Smart-Home-Geräte gesperrt. Ein Ein- und Ausschalten der Steckdose über Home Assistant funktionierte weiterhin ohne Probleme, das unterscheidet sich von cloudbasierten Systemen (siehe Abschnitt~\ref{sec:bauarten}), bei denen die Steuerung vom Internetzugang abhängt. Ob sich das Gerät auch ohne Internet einrichten lässt, wurde nicht getestet. Abbildung~\ref{fig:ha-geraeteseite} zeigt die Geräteseite der Steckdose in Home Assistant.
 
-% TODO Screenshot: Datei als bilder/ha_geraeteseite.png ablegen
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{bilder/ha_geraeteseite}
+    \caption{Geräteseite der Shelly-Steckdose in Home Assistant, Quelle: Eigene Darstellung}
+    \label{fig:ha-geraeteseite}
+\end{figure}
 
 Der Versuch hat jedoch auch Grenzen: Es wurde nur ein Gerät in einem einzigen Netzwerk getestet, ohne das Funkprotokoll Thread und ohne Multi-Admin-Betrieb (siehe Abschnitt~\ref{sec:multi-admin}). Auch der Test ohne Internet beschränkte sich auf das Ein- und Ausschalten nach der Einrichtung. Er zeigt aber, dass bei Matter der Hauptaufwand in den Netzwerkvoraussetzungen liegen kann und weniger in der Einrichtung des Geräts selbst, und dass sich ein Matter-Gerät in dieser Konfiguration nach der Einrichtung auch ohne Internetzugang lokal steuern lässt.
